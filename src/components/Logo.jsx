@@ -4,20 +4,20 @@ import { motion } from 'framer-motion';
 
 const Logo = ({ size = 'md', showText = true, variant = 'default' }) => {
   const sizes = {
-    sm: { container: 'w-8 h-8', icon: 'w-4 h-4', text: 'text-sm' },
-    md: { container: 'w-12 h-12', icon: 'w-6 h-6', text: 'text-xl' },
-    lg: { container: 'w-16 h-16', icon: 'w-8 h-8', text: 'text-2xl' },
-    xl: { container: 'w-20 h-20', icon: 'w-10 h-10', text: 'text-3xl' }
+    sm: { container: 'w-8 h-8', icon: 'w-4 h-4', text: 'text-xs sm:text-sm' },
+    md: { container: 'w-10 h-10 sm:w-12 sm:h-12', icon: 'w-5 h-5 sm:w-6 sm:h-6', text: 'text-sm sm:text-xl' },
+    lg: { container: 'w-12 h-12 sm:w-16 sm:h-16', icon: 'w-6 h-6 sm:w-8 sm:h-8', text: 'text-base sm:text-2xl' },
+    xl: { container: 'w-16 h-16 sm:w-20 sm:h-20', icon: 'w-8 h-8 sm:w-10 sm:h-10', text: 'text-lg sm:text-3xl' }
   };
 
   const variants = {
-    default: 'bg-gradient-to-br from-brand-600 via-indigo-600 to-blue-600',
-    light: 'bg-white border-2 border-brand-200',
-    dark: 'bg-gradient-to-br from-brand-800 via-indigo-800 to-blue-800'
+    default: 'bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600',
+    light: 'bg-white border-2 border-purple-200',
+    dark: 'bg-gradient-to-br from-purple-800 via-indigo-800 to-blue-800'
   };
 
-  const iconColor = variant === 'light' ? 'text-brand-600' : 'text-white';
-  const textColor = variant === 'light' ? 'text-brand-900' : 'text-slate-900';
+  const iconColor = variant === 'light' ? 'text-purple-600' : 'text-white';
+  const textColor = variant === 'light' ? 'text-purple-900' : 'text-slate-900';
 
   return (
     <div className="flex items-center space-x-3">
@@ -67,7 +67,7 @@ const Logo = ({ size = 'md', showText = true, variant = 'default' }) => {
           transition={{ duration: 0.3 }}
         >
           <h1 className={`${sizes[size].text} font-bold ${textColor} tracking-tight`}>
-            <span className="bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent">Availly</span>
+            <span className="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Availly</span>
           </h1>
           {size === 'lg' || size === 'xl' ? (
             <p className="text-sm text-slate-600 font-medium">Calendar Management</p>

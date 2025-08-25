@@ -24,9 +24,9 @@ const ValueProps = () => {
       icon: Clock,
       title: "Always accurate",
       description: "Live sync with your calendar so your link never goes stale.",
-      color: "text-brand-600",
-      bgColor: "bg-brand-50",
-      borderColor: "border-brand-200"
+      color: "text-purple-600",
+      bgColor: "bg-purple-50",
+      borderColor: "border-purple-200"
     },
     {
       icon: Users,
@@ -47,10 +47,10 @@ const ValueProps = () => {
     {
       icon: Eye,
       title: "Readable hours",
-      description: "Default view 07:00–20:00; expands automatically (2h padding on both ends) when your availability runs longer.",
-      color: "text-slate-600",
-      bgColor: "bg-slate-50",
-      borderColor: "border-slate-200"
+      description: "Default view 07:00–20:00; expands automatically when needed.",
+      color: "text-gray-600",
+      bgColor: "bg-gray-50",
+      borderColor: "border-gray-200"
     }
   ];
 
@@ -78,8 +78,8 @@ const ValueProps = () => {
   };
 
   return (
-    <section id="features" className="section-padding bg-white">
-      <div className="section-container">
+    <section id="features" className="section-spacing relative">
+      <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -87,17 +87,12 @@ const ValueProps = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <Typography 
-            variant="h2" 
-            className="text-3xl md:text-5xl font-bold text-slate-900 mb-6"
-          >
-            Built for <span className="heading-gradient">privacy</span> and <span className="heading-gradient">accuracy</span>
-          </Typography>
-          <Typography 
-            className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto"
-          >
+          <h2 className="heading-lg mb-6">
+            Built for <span className="gradient-text">privacy</span> and <span className="gradient-text">accuracy</span>
+          </h2>
+          <p className="text-lead max-w-3xl mx-auto">
             Six key features that make Availly the smart choice for sharing your availability
-          </Typography>
+          </p>
         </motion.div>
 
         <motion.div
@@ -112,23 +107,23 @@ const ValueProps = () => {
               key={prop.title}
               variants={itemVariants}
               whileHover={{ 
-                scale: 1.03, 
+                scale: 1.02, 
                 y: -5,
                 transition: { duration: 0.2 }
               }}
-              className={`card p-8 ${prop.borderColor} border-2 hover:${prop.bgColor} transition-colors duration-200`}
+              className="card group hover:border-purple-200 transition-colors duration-300"
             >
-              <div className={`w-12 h-12 ${prop.bgColor} ${prop.borderColor} border rounded-xl flex items-center justify-center mb-6`}>
+              <div className={`w-12 h-12 ${prop.bgColor} rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-200`}>
                 <prop.icon className={`w-6 h-6 ${prop.color}`} />
               </div>
               
-              <Typography variant="h3" className="text-xl font-bold text-slate-900 mb-4">
+              <h3 className="heading-sm mb-4">
                 {prop.title}
-              </Typography>
+              </h3>
               
-              <Typography className="text-slate-600 leading-relaxed">
+              <p className="text-gray-600 leading-relaxed">
                 {prop.description}
-              </Typography>
+              </p>
             </motion.div>
           ))}
         </motion.div>

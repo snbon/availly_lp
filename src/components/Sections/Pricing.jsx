@@ -1,4 +1,4 @@
-import { Typography, Button } from '@mui/material';
+import { Button } from '@mui/material';
 import { Check, Star, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -18,11 +18,9 @@ const Pricing = () => {
         "Basic customization",
         "Email support"
       ],
-      cta: "Join the beta",
+      cta: "Get started free",
       popular: false,
-      color: "border-slate-200",
-      bgColor: "bg-white",
-      buttonStyle: "btn-primary"
+      disabled: false
     },
     {
       name: "Pro",
@@ -41,9 +39,7 @@ const Pricing = () => {
       ],
       cta: "Get notified",
       popular: true,
-      color: "border-brand-300",
-      bgColor: "bg-gradient-to-br from-brand-50 to-indigo-50",
-      buttonStyle: "btn-secondary"
+      disabled: true
     }
   ];
 
@@ -71,26 +67,21 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="section-padding bg-gradient-background">
-      <div className="section-container">
+    <section id="pricing" className="section-spacing relative">
+      <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <Typography 
-            variant="h2" 
-            className="text-3xl md:text-5xl font-bold text-slate-900 mb-6"
-          >
-            Simple <span className="heading-gradient">pricing</span>
-          </Typography>
-          <Typography 
-            className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto"
-          >
+          <h2 className="heading-lg mb-4 sm:mb-6">
+            Simple <span className="gradient-text">pricing</span>
+          </h2>
+          <p className="text-lead max-w-2xl mx-auto">
             Start free during our beta period. Upgrade when you need team features.
-          </Typography>
+          </p>
         </motion.div>
 
         <motion.div
@@ -98,60 +89,56 @@ const Pricing = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto mb-12 sm:mb-16"
         >
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
               variants={itemVariants}
               whileHover={{ 
-                scale: 1.03, 
-                y: -10,
+                scale: 1.02, 
+                y: -5,
                 transition: { duration: 0.3 }
               }}
-              className={`card p-8 ${plan.color} border-2 ${plan.bgColor} relative`}
+              className={`card relative ${plan.popular ? 'border-purple-300 bg-white' : 'bg-white/80'}`}
             >
               {/* Popular badge */}
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-gradient-to-r from-brand-500 to-brand-600 text-white px-4 py-1 rounded-full text-sm font-semibold flex items-center space-x-1">
-                    <Star className="w-4 h-4" />
+                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                  <div className="bg-purple-600 text-white px-3 py-1 rounded-full text-xs sm:text-sm font-semibold flex items-center space-x-1">
+                    <Star className="w-3 h-3" />
                     <span>Coming Soon</span>
                   </div>
                 </div>
               )}
 
               {/* Plan header */}
-              <div className="text-center mb-8">
-                <div className="flex items-center justify-center space-x-2 mb-4">
-                  {plan.name === 'Individual' ? (
-                    <Users className="w-6 h-6 text-brand-600" />
-                  ) : (
-                    <Users className="w-6 h-6 text-brand-600" />
-                  )}
-                  <Typography variant="h3" className="text-2xl font-bold text-slate-900">
+              <div className="text-center mb-6 sm:mb-8">
+                <div className="flex items-center justify-center space-x-2 mb-3 sm:mb-4">
+                  <Users className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
+                  <h3 className="heading-sm">
                     {plan.name}
-                  </Typography>
+                  </h3>
                 </div>
                 
-                <div className="mb-4">
-                  <Typography className="text-3xl md:text-4xl font-bold text-slate-900">
+                <div className="mb-3 sm:mb-4">
+                  <p className="text-xl sm:text-3xl md:text-4xl font-bold text-gray-900">
                     {plan.price}
-                  </Typography>
+                  </p>
                   {plan.period && (
-                    <Typography className="text-slate-600 text-sm">
+                    <p className="text-xs sm:text-sm text-gray-600">
                       {plan.period}
-                    </Typography>
+                    </p>
                   )}
                 </div>
                 
-                <Typography className="text-slate-600">
+                <p className="text-body">
                   {plan.description}
-                </Typography>
+                </p>
               </div>
 
               {/* Features */}
-              <div className="space-y-4 mb-8">
+              <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
                 {plan.features.map((feature, featureIndex) => (
                   <motion.div
                     key={feature}
@@ -164,29 +151,33 @@ const Pricing = () => {
                     }}
                     className="flex items-center space-x-3"
                   >
-                    <div className="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Check className="w-3 h-3 text-green-600" />
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-green-600" />
                     </div>
-                    <Typography className="text-slate-700">
+                    <p className="text-body">
                       {feature}
-                    </Typography>
+                    </p>
                   </motion.div>
                 ))}
               </div>
 
               {/* CTA */}
               <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: plan.disabled ? 1 : 1.02 }}
+                whileTap={{ scale: plan.disabled ? 1 : 0.98 }}
               >
-                <Button 
-                  fullWidth
-                  size="large"
-                  className={`${plan.buttonStyle} py-4`}
-                  disabled={plan.name === 'Pro'}
+                <button 
+                  className={`w-full py-3 sm:py-4 rounded-lg font-medium transition-colors duration-200 ${
+                    plan.disabled 
+                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
+                      : plan.popular 
+                        ? 'btn-secondary' 
+                        : 'btn-primary'
+                  }`}
+                  disabled={plan.disabled}
                 >
                   {plan.cta}
-                </Button>
+                </button>
               </motion.div>
             </motion.div>
           ))}
@@ -198,16 +189,18 @@ const Pricing = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-          className="mt-16 text-center"
+          className="text-center mb-8 sm:mb-12"
         >
-          <div className="card p-6 max-w-2xl mx-auto bg-blue-50 border-blue-200">
-            <Typography className="text-blue-800 font-semibold mb-2">
-              🚀 Beta Program
-            </Typography>
-            <Typography className="text-blue-700">
-              We're currently in beta! Join now to get free access to all Individual features 
-              and help shape the future of privacy-first scheduling.
-            </Typography>
+          <div className="card max-w-2xl mx-auto bg-blue-50 border-blue-200">
+            <div className="text-center">
+              <p className="text-blue-800 font-semibold mb-2 text-sm sm:text-base">
+                🚀 Beta Program
+              </p>
+              <p className="text-blue-700 text-sm sm:text-base">
+                We're currently in beta! Join now to get free access to all Individual features 
+                and help shape the future of privacy-first scheduling.
+              </p>
+            </div>
           </div>
         </motion.div>
 
@@ -217,18 +210,15 @@ const Pricing = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }}
-          className="text-center mt-12"
+          className="text-center"
         >
           <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <Button 
-              size="large"
-              className="btn-primary text-lg px-12 py-4"
-            >
-              Register for free
-            </Button>
+            <button className="btn-primary px-6 sm:px-8 py-3 sm:py-4">
+              Get started free
+            </button>
           </motion.div>
         </motion.div>
       </div>

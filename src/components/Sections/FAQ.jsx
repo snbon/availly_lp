@@ -19,7 +19,7 @@ const FAQ = () => {
     {
       id: 'panel2',
       question: "Can visitors book directly like Calendly?",
-      answer: "Not today—and that's intentional. Availly is designed for privacy and control: visitors propose options inside your free windows, and you confirm what works. This avoids accidental double-booking, respects context (e.g., travel time, prep), and keeps your private calendar truly private. If you need auto-booking, we'll integrate with booking tools later—without compromising privacy."
+      answer: "Not today—and that's intentional. Availly is designed for privacy and control: visitors propose options inside your free windows, and you confirm what works. This avoids accidental double-booking, respects context (e.g., travel time, prep), and keeps your private calendar truly private."
     },
     {
       id: 'panel3',
@@ -39,7 +39,7 @@ const FAQ = () => {
     {
       id: 'panel6',
       question: "Is my data safe?",
-      answer: "Yes. We request the minimum read access needed to display availability and never expose event details. Your calendar data is encrypted in transit and at rest, and we never store or access your private meeting information, titles, or attendee details."
+      answer: "Yes. We request the minimum read access needed to display availability and never expose event details. Your calendar data is encrypted in transit and at rest, and we never store or access your private meeting information."
     }
   ];
 
@@ -67,29 +67,24 @@ const FAQ = () => {
   };
 
   return (
-    <section id="faq" className="section-padding bg-white">
-      <div className="section-container">
+    <section id="faq" className="section-spacing relative">
+      <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <Typography 
-            variant="h2" 
-            className="text-3xl md:text-5xl font-bold text-slate-900 mb-6"
-          >
-            Frequently asked <span className="heading-gradient">questions</span>
-          </Typography>
-          <Typography 
-            className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto"
-          >
+          <h2 className="heading-lg mb-4 sm:mb-6">
+            Frequently asked <span className="gradient-text">questions</span>
+          </h2>
+          <p className="text-lead max-w-2xl mx-auto">
             Everything you need to know about Availly and how it keeps your calendar private
-          </Typography>
+          </p>
         </motion.div>
 
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto mb-12 sm:mb-16">
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -100,12 +95,12 @@ const FAQ = () => {
               <motion.div
                 key={faq.id}
                 variants={itemVariants}
-                className="mb-4"
+                className="mb-3 sm:mb-4"
               >
                 <Accordion
                   expanded={expanded === faq.id}
                   onChange={handleChange(faq.id)}
-                  className="card !shadow-none border border-slate-200 !rounded-2xl overflow-hidden"
+                  className="card !shadow-none border border-gray-200 !rounded-xl overflow-hidden"
                   disableGutters
                 >
                   <AccordionSummary
@@ -114,28 +109,28 @@ const FAQ = () => {
                         animate={{ rotate: expanded === faq.id ? 180 : 0 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <ChevronDown className="w-5 h-5 text-slate-600" />
+                        <ChevronDown className="w-5 h-5 text-gray-600" />
                       </motion.div>
                     }
-                    className="px-6 py-4 hover:bg-slate-50 transition-colors duration-200"
+                    className="px-4 sm:px-6 py-3 sm:py-4 hover:bg-gray-50 transition-colors duration-200"
                   >
-                    <Typography className="text-lg font-semibold text-slate-900">
+                    <p className="text-sm sm:text-lg font-semibold text-gray-900">
                       {faq.question}
-                    </Typography>
+                    </p>
                   </AccordionSummary>
                   
                   <AnimatePresence>
                     {expanded === faq.id && (
-                      <AccordionDetails className="px-6 pb-6 pt-0">
+                      <AccordionDetails className="px-4 sm:px-6 pb-4 sm:pb-6 pt-0">
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.3, ease: "easeOut" }}
                         >
-                          <Typography className="text-slate-600 leading-relaxed">
+                          <p className="text-body">
                             {faq.answer}
-                          </Typography>
+                          </p>
                         </motion.div>
                       </AccordionDetails>
                     )}
@@ -152,34 +147,31 @@ const FAQ = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-          className="mt-16 text-center"
+          className="text-center"
         >
-          <div className="card p-8 max-w-2xl mx-auto bg-gradient-to-br from-slate-50 to-slate-100 border-slate-200">
-            <Typography 
-              variant="h3" 
-              className="text-xl font-bold text-slate-900 mb-4"
-            >
+          <div className="card max-w-2xl mx-auto bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200">
+            <h3 className="heading-sm mb-3 sm:mb-4">
               Still have questions?
-            </Typography>
-            <Typography className="text-slate-600 mb-6">
+            </h3>
+            <p className="text-body mb-4 sm:mb-6">
               We're here to help! Reach out to our team and we'll get back to you as soon as possible.
-            </Typography>
+            </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <motion.a
                 href="mailto:support@availly.com"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-secondary inline-flex items-center justify-center px-6 py-3 text-decoration-none"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-secondary inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 text-decoration-none text-sm sm:text-base"
               >
                 Email Support
               </motion.a>
               <motion.a
                 href="#"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-ghost inline-flex items-center justify-center px-6 py-3 text-decoration-none"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-ghost inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 text-decoration-none text-sm sm:text-base"
               >
-                View Documentation
+                Documentation
               </motion.a>
             </div>
           </div>

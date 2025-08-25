@@ -8,9 +8,8 @@ const UseCases = () => {
       icon: Briefcase,
       title: "Freelancers & consultants",
       description: "Share when you're free to chat—keep client work private.",
-      color: "text-brand-600",
-      bgColor: "bg-brand-50",
-      borderColor: "border-brand-200",
+      color: "text-purple-600",
+      bgColor: "bg-purple-50",
       features: ["Client privacy protection", "Professional availability sharing", "No scheduling conflicts"]
     },
     {
@@ -19,7 +18,6 @@ const UseCases = () => {
       description: "Let leads see your next open windows without exposing internal schedules.",
       color: "text-blue-600",
       bgColor: "bg-blue-50",
-      borderColor: "border-blue-200",
       features: ["Team schedule privacy", "Lead qualification", "Professional image"]
     },
     {
@@ -28,7 +26,6 @@ const UseCases = () => {
       description: "Cut the email tennis; move conversations forward faster.",
       color: "text-green-600",
       bgColor: "bg-green-50",
-      borderColor: "border-green-200",
       features: ["Faster deal closure", "Reduced back-and-forth", "Professional efficiency"]
     },
     {
@@ -37,7 +34,6 @@ const UseCases = () => {
       description: "Offer office hours customers can actually find.",
       color: "text-orange-600",
       bgColor: "bg-orange-50",
-      borderColor: "border-orange-200",
       features: ["Clear availability windows", "Customer self-service", "Reduced support tickets"]
     }
   ];
@@ -66,26 +62,21 @@ const UseCases = () => {
   };
 
   return (
-    <section id="use-cases" className="section-padding bg-gradient-background">
-      <div className="section-container">
+    <section id="use-cases" className="section-spacing relative">
+      <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <Typography 
-            variant="h2" 
-            className="text-3xl md:text-5xl font-bold text-slate-900 mb-6"
-          >
-            Perfect for <span className="heading-gradient">every professional</span>
-          </Typography>
-          <Typography 
-            className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto"
-          >
+          <h2 className="heading-lg mb-4 sm:mb-6">
+            Perfect for <span className="gradient-text">every professional</span>
+          </h2>
+          <p className="text-lead max-w-3xl mx-auto">
             Whether you're a solo freelancer or part of a growing team, Availly adapts to your workflow
-          </Typography>
+          </p>
         </motion.div>
 
         <motion.div
@@ -93,7 +84,7 @@ const UseCases = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+          className="grid-use-cases mb-16 sm:mb-20"
         >
           {useCases.map((useCase, index) => (
             <motion.div
@@ -101,23 +92,23 @@ const UseCases = () => {
               variants={itemVariants}
               whileHover={{ 
                 scale: 1.02, 
-                y: -8,
+                y: -5,
                 transition: { duration: 0.3 }
               }}
-              className={`card p-8 ${useCase.borderColor} border-2 hover:${useCase.bgColor} transition-colors duration-300`}
+              className="card hover:border-purple-200 transition-colors duration-300"
             >
               {/* Icon and title */}
               <div className="flex items-start space-x-4 mb-6">
-                <div className={`w-14 h-14 ${useCase.bgColor} ${useCase.borderColor} border-2 rounded-2xl flex items-center justify-center flex-shrink-0`}>
-                  <useCase.icon className={`w-7 h-7 ${useCase.color}`} />
+                <div className={`w-12 h-12 sm:w-14 sm:h-14 ${useCase.bgColor} rounded-2xl flex items-center justify-center flex-shrink-0`}>
+                  <useCase.icon className={`w-6 h-6 sm:w-7 sm:h-7 ${useCase.color}`} />
                 </div>
                 <div className="flex-1">
-                  <Typography variant="h3" className="text-xl font-bold text-slate-900 mb-3">
+                  <h3 className="heading-sm mb-2 sm:mb-3">
                     {useCase.title}
-                  </Typography>
-                  <Typography className="text-slate-600 leading-relaxed">
+                  </h3>
+                  <p className="text-body">
                     {useCase.description}
-                  </Typography>
+                  </p>
                 </div>
               </div>
 
@@ -136,9 +127,9 @@ const UseCases = () => {
                     className="flex items-center space-x-3"
                   >
                     <div className={`w-1.5 h-1.5 ${useCase.color.replace('text-', 'bg-')} rounded-full`}></div>
-                    <Typography className="text-sm text-slate-600">
+                    <p className="text-xs sm:text-sm text-gray-600">
                       {feature}
-                    </Typography>
+                    </p>
                   </motion.div>
                 ))}
               </div>
@@ -152,54 +143,50 @@ const UseCases = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="mt-20"
         >
-          <div className="card p-8 md:p-12 text-center">
-            <Typography 
-              variant="h3" 
-              className="text-2xl md:text-3xl font-bold text-slate-900 mb-8"
-            >
-              Why <span className="heading-gradient">Availly</span>
-            </Typography>
+          <div className="card text-center bg-white/80 backdrop-blur-sm border-purple-200">
+            <h3 className="heading-md mb-6 sm:mb-8">
+              Why <span className="gradient-text">Availly</span>
+            </h3>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-              <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-left">
+              <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <Typography className="font-semibold text-slate-900 mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">
                     Show availability, not your life.
-                  </Typography>
-                  <Typography className="text-slate-600">
+                  </h4>
+                  <p className="text-body">
                     Availly reveals only the green "free" windows. Your calendar details never appear.
-                  </Typography>
+                  </p>
                 </div>
                 
                 <div>
-                  <Typography className="font-semibold text-slate-900 mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">
                     Real-time clarity.
-                  </Typography>
-                  <Typography className="text-slate-600">
+                  </h4>
+                  <p className="text-body">
                     If something pops up, your shared availability adjusts instantly—no manual edits.
-                  </Typography>
+                  </p>
                 </div>
               </div>
               
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <Typography className="font-semibold text-slate-900 mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">
                     Made for external scheduling.
-                  </Typography>
-                  <Typography className="text-slate-600">
+                  </h4>
+                  <p className="text-body">
                     Perfect when coordinating with clients, vendors, or anyone outside your org.
-                  </Typography>
+                  </p>
                 </div>
                 
                 <div>
-                  <Typography className="font-semibold text-slate-900 mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">
                     Clean, focused UI.
-                  </Typography>
-                  <Typography className="text-slate-600">
+                  </h4>
+                  <p className="text-body">
                     Only the hours that matter. No midnight scroll.
-                  </Typography>
+                  </p>
                 </div>
               </div>
             </div>

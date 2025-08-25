@@ -11,7 +11,7 @@ const Features = () => {
     },
     {
       icon: Shield,
-      title: "Events always hidden (privacy-first)",
+      title: "Events always hidden",
       description: "Your meeting details, titles, and attendees stay completely private"
     },
     {
@@ -26,12 +26,12 @@ const Features = () => {
     },
     {
       icon: Lock,
-      title: "Read-only calendar connection (secure)",
+      title: "Read-only calendar connection",
       description: "We only read your calendar—never write or modify anything"
     },
     {
       icon: FileText,
-      title: "Optional notes/instructions on your public page",
+      title: "Optional notes/instructions",
       description: "Add context or special instructions for your visitors"
     },
     {
@@ -70,26 +70,21 @@ const Features = () => {
   };
 
   return (
-    <section className="section-padding bg-white">
-      <div className="section-container">
+    <section className="section-spacing relative">
+      <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <Typography 
-            variant="h2" 
-            className="text-3xl md:text-5xl font-bold text-slate-900 mb-6"
-          >
-            Feature <span className="heading-gradient">highlights</span>
-          </Typography>
-          <Typography 
-            className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto"
-          >
+          <h2 className="heading-lg mb-4 sm:mb-6">
+            Feature <span className="gradient-text">highlights</span>
+          </h2>
+          <p className="text-lead max-w-3xl mx-auto">
             Everything you need to share your availability professionally while keeping your calendar private
-          </Typography>
+          </p>
         </motion.div>
 
         <motion.div
@@ -97,78 +92,71 @@ const Features = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 sm:mb-20"
         >
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
               variants={itemVariants}
               whileHover={{ 
-                scale: 1.05, 
+                scale: 1.02, 
                 y: -5,
                 transition: { duration: 0.2 }
               }}
-              className="card p-6 text-center group"
+              className="card text-center group hover:border-purple-200 transition-colors duration-300"
             >
               {/* Icon */}
-              <div className="w-12 h-12 bg-gradient-to-br from-brand-100 to-brand-200 border border-brand-300 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:from-brand-200 group-hover:to-brand-300 transition-colors duration-200">
-                <feature.icon className="w-6 h-6 text-brand-600" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors duration-200">
+                <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
               </div>
               
               {/* Title */}
-              <Typography 
-                variant="h4" 
-                className="text-lg font-semibold text-slate-900 mb-3 leading-tight"
-              >
+              <h3 className="heading-sm mb-2 sm:mb-3 leading-tight">
                 {feature.title}
-              </Typography>
+              </h3>
               
               {/* Description */}
-              <Typography className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 {feature.description}
-              </Typography>
+              </p>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Additional feature callout */}
+        {/* Privacy callout */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-          className="mt-20"
         >
-          <div className="card p-8 md:p-12 bg-gradient-to-br from-brand-50 to-indigo-50 border-brand-200">
-            <div className="text-center max-w-3xl mx-auto">
-              <div className="w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <Shield className="w-8 h-8 text-white" />
+          <div className="card text-center bg-gradient-to-br from-purple-50 to-indigo-50 border-purple-200">
+            <div className="max-w-3xl mx-auto">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
               
-              <Typography 
-                variant="h3" 
-                className="text-2xl md:text-3xl font-bold text-slate-900 mb-4"
-              >
+              <h3 className="heading-md mb-3 sm:mb-4">
                 Privacy by Design
-              </Typography>
+              </h3>
               
-              <Typography className="text-lg text-slate-600 mb-6">
+              <p className="text-body mb-6 sm:mb-8">
                 Unlike traditional booking tools, Availly never exposes your private events, meeting titles, or attendee information. 
                 We show availability windows, not your life.
-              </Typography>
+              </p>
               
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                <div className="flex items-center justify-center space-x-2 p-3 bg-white/50 rounded-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs sm:text-sm">
+                <div className="flex items-center justify-center space-x-2 p-2 sm:p-3 bg-white/50 rounded-lg">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-slate-700">Read-only access</span>
+                  <span className="text-gray-700 font-medium">Read-only access</span>
                 </div>
-                <div className="flex items-center justify-center space-x-2 p-3 bg-white/50 rounded-lg">
+                <div className="flex items-center justify-center space-x-2 p-2 sm:p-3 bg-white/50 rounded-lg">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-slate-700">Zero event details</span>
+                  <span className="text-gray-700 font-medium">Zero event details</span>
                 </div>
-                <div className="flex items-center justify-center space-x-2 p-3 bg-white/50 rounded-lg">
+                <div className="flex items-center justify-center space-x-2 p-2 sm:p-3 bg-white/50 rounded-lg">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-slate-700">Real-time sync</span>
+                  <span className="text-gray-700 font-medium">Real-time sync</span>
                 </div>
               </div>
             </div>
