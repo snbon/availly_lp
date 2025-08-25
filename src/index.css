@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gradient-background text-slate-900;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-primary text-white px-6 py-3 rounded-xl font-semibold shadow-brand hover:shadow-brand-hover hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-white border-2 border-brand-200 text-brand-700 px-6 py-3 rounded-xl font-semibold hover:bg-brand-50 hover:border-brand-300 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+  }
+  
+  .btn-ghost {
+    @apply text-slate-600 hover:text-brand-600 hover:bg-brand-50 px-4 py-2 rounded-lg transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/60 shadow-lg shadow-brand/10 hover:shadow-xl hover:shadow-brand/15 transition-all duration-200;
+  }
+  
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-padding {
+    @apply py-12 lg:py-20;
+  }
+  
+  .heading-gradient {
+    @apply bg-gradient-to-r from-brand-600 via-brand-700 to-brand-800 bg-clip-text text-transparent;
+  }
+}
